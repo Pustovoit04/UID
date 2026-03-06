@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Текстовий редактор</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="button-group">
+        <button id="btnNew" class="toolbar-btn">Новий</button>
+        <button id="btnOpen" class="toolbar-btn">Відкрити</button>
+    </div>
+
+    <div class="title-section">
+        <span id="windowTitle">Текстовий редактор</span>
+    </div>
+
+    <div class="button-group">
+        <button id="btnSave" class="toolbar-btn">Зберегти</button>
+        <button id="btnExit" class="toolbar-btn">Вихід</button>
+    </div>
+</header>
+
+<main class="main-container">
+    <div class="editor-wrapper">
+        <div id="welcomeScreen" class="welcome-screen">
+            <div class="welcome-content">
+                <span class="icon">📄</span>
+                <h2>Готовий до роботи</h2>
+                <p>Створіть документ або відкрийте файл зверху</p>
+            </div>
+        </div>
+        <textarea id="editor" class="hidden" placeholder="Почніть писати..."></textarea>
+    </div>
+</main>
+
+<footer class="statusbar">
+    <div id="statusText">Очікування</div>
+    <div id="stats">0 симв.</div>
+</footer>
+
+<div id="saveModal" class="modal">
+    <div class="modal-content">
+        <h3 style="font-size: 16px;">Зберегти зміни?</h3>
+        <p style="color: #86868b; font-size: 13px; margin-top: 5px;">У вас є незбережені дані, які можуть бути втрачені.</p>
+        <div class="modal-footer">
+            <button id="cancelBtn">Скасувати</button>
+            <button id="noBtn">Ні</button>
+            <button id="yesBtn">Так</button>
+        </div>
+    </div>
+</div>
+
+<script src="renderer.js"></script>
+</body>
+</html>

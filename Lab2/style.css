@@ -1,0 +1,185 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+:root {
+    --bg-app: #f5f5f7;
+    --bg-editor: #ffffff;
+    --bg-header: #ffffff;
+    --accent: #007aff;
+    --text-main: #1d1d1f;
+    --text-muted: #86868b;
+    --border: #d2d2d7;
+}
+
+body {
+    background: var(--bg-app);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Тонкий скролбар */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(0, 0, 0, 0.2); }
+
+/* Шапка */
+.header {
+    background: var(--bg-header);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    height: 52px;
+    -webkit-app-region: drag;
+    position: relative;
+}
+
+.title-section {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.button-group {
+    display: flex;
+    gap: 8px;
+    -webkit-app-region: no-drag;
+}
+
+.toolbar-btn {
+    background: transparent;
+    border: none;
+    padding: 6px 12px;
+    color: var(--text-main);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.toolbar-btn:hover { background: #f0f0f2; }
+#btnSave { color: var(--accent); }
+#btnExit { color: #ff3b30; }
+
+/* Редактор */
+.main-container {
+    flex: 1;
+    padding: 12px;
+    display: flex;
+}
+
+.editor-wrapper {
+    flex: 1;
+    background: var(--bg-editor);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    display: flex;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    overflow: hidden;
+}
+
+textarea {
+    flex: 1;
+    background: transparent;
+    color: var(--text-main);
+    border: none;
+    outline: none;
+    padding: 35px 40px 35px 35px;
+    font-size: 18px;
+    line-height: 1.6;
+    resize: none;
+    font-family: 'SF Mono', 'Cascadia Code', Consolas, monospace;
+}
+
+/* Стартовий екран */
+.welcome-screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    z-index: 10;
+}
+
+.welcome-content { text-align: center; opacity: 0.8; }
+.welcome-content .icon { font-size: 54px; margin-bottom: 15px; display: block; }
+.welcome-content h2 { font-size: 22px; font-weight: 500; }
+.welcome-content p { font-size: 14px; color: var(--text-muted); margin-top: 5px; }
+
+/* Статусбар */
+.statusbar {
+    background: var(--bg-header);
+    border-top: 1px solid var(--border);
+    padding: 6px 20px;
+    font-size: 11px;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Модалка */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    background: rgba(0,0,0,0.1);
+    backdrop-filter: blur(2px);
+}
+
+.modal-content {
+    background: white;
+    width: 320px;
+    margin: 20vh auto;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.modal-footer button {
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+#yesBtn { background: var(--accent); color: white; }
+#noBtn { background: #f0f0f2; color: var(--text-main); }
+
+/* Червона кнопка скасування */
+#cancelBtn { 
+    background: transparent; 
+    color: #ff3b30; 
+}
+#cancelBtn:hover { 
+    background: #fff2f1; 
+}
+
+.hidden { display: none !important; }
