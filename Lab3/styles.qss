@@ -1,0 +1,163 @@
+/* Основне тло додатка */
+* {
+    /* Використовуємо сучасні гладкі шрифти */
+    font-family: system-ui, -apple-system, "Segoe UI Variable", "Segoe UI", Roboto, sans-serif;
+    outline: none;
+}
+
+#CentralWidget {
+    background-color: #f5f6f8; 
+}
+
+/* Хедер */
+#Header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #eaeaea;
+}
+
+#MainTitle {
+    color: #2b2b2b;
+    font-size: 16px;
+    font-weight: 700; /* Більш жирний текст заголовка */
+}
+
+/* Кнопки в хедері */
+QPushButton {
+    background-color: transparent;
+    border: none;
+    padding: 10px 18px; 
+    font-size: 15px;
+    font-weight: 600; /* Жирніший шрифт для кнопок */
+    color: #4a4a4a;
+    border-radius: 8px; /* Заокруглені кнопки */
+}
+
+QPushButton:hover {
+    background-color: #f0f2f5;
+    color: #1a1a1a;
+}
+
+/* Спеціальний стиль для кнопки «Зберегти» */
+#HeaderBtnSave {
+    color: #006ee6;
+}
+
+#HeaderBtnSave:hover {
+    color: #ffffff;
+    background-color: #006ee6;
+}
+
+/* Спеціальний стиль для кнопки «Вихід» */
+#HeaderBtnExit {
+    color: #e02424;
+}
+
+#HeaderBtnExit:hover {
+    color: #ffffff;
+    background-color: #e02424;
+}
+
+/* Контейнер для "аркуша" */
+#ContentContainer {
+    background-color: transparent;
+}
+
+/* Робоча область (білий аркуш) */
+#WorkArea {
+    background-color: #ffffff;
+    border: 1px solid #e2e4e8;
+    border-radius: 20px; /* Сильне заокруглення як у сучасних інтерфейсах */
+}
+
+/* Вітальний екран */
+#WelcomeIcon {
+    font-size: 90px;
+    color: #d1d5db; 
+}
+
+#WelcomeTitle {
+    color: #1f2937;
+    font-size: 28px;
+    font-weight: 800; /* Дуже жирний заголовок */
+    letter-spacing: -0.5px;
+}
+
+#WelcomeSub {
+    color: #6b7280;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Редактор тексту */
+#MainEditor {
+    border: none;
+    background-color: transparent;
+    padding: 50px; 
+    font-size: 17px;
+    font-weight: 500; /* Легка жирність для самого тексту в редакторі */
+    color: #111827;
+    line-height: 160%;
+}
+
+/* Скролбар */
+QScrollBar:vertical {
+    border: none;
+    background: transparent;
+    width: 10px;
+    margin: 5px 2px 5px 2px;
+}
+
+QScrollBar::handle:vertical {
+    background: #d1d5db;
+    min-height: 40px;
+    border-radius: 5px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #9ca3af;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+/* Статус-бар */
+#StatusBar {
+    background-color: #ffffff;
+    border-top: 1px solid #eaeaea;
+}
+
+#StatusBar QLabel {
+    color: #6b7280;
+    font-size: 13px;
+    font-weight: 600; /* Жирний текст у статус барі */
+}
+
+/* Кастомний діалог збереження */
+#CustomDialog {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px; /* Заокруглений діалог */
+}
+
+#DialogTitle {
+    font-size: 22px;
+    font-weight: 800;
+    color: #111827;
+}
+
+#DialogText {
+    font-size: 15px;
+    font-weight: 500;
+    color: #4b5563;
+}
+
+/* Кнопки в діалозі */
+#BtnYes { background-color: #006ee6; color: white; border-radius: 8px; padding: 10px 24px; font-weight: 700;}
+#BtnYes:hover { background-color: #005bb5; }
+
+#BtnNo { background-color: #f3f4f6; color: #374151; border-radius: 8px; padding: 10px 24px; font-weight: 700; }
+#BtnNo:hover { background-color: #e5e7eb; }
+
+#BtnCancel { background-color: #ffffff; border: 1px solid #d1d5db; color: #374151; border-radius: 8px; padding: 10px 24px; font-weight: 700; }
+#BtnCancel:hover { background-color: #f9fafb; border-color: #9ca3af; }
